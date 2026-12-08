@@ -32,3 +32,13 @@ Acesse o aplicativo rodando diretamente na nuvem:
    ```bash
    streamlit run app.py
    ```
+
+---
+
+## 🔒 Privacidade e Conformidade com a LGPD
+
+Este projeto foi estruturado seguindo boas práticas alinhadas à **Lei Geral de Proteção de Dados (Lei nº 13.709/2018)**:
+
+* **Minimização e Retenção Temporária de Dados:** Na versão hospedada em nuvem, o histórico de conversas é mantido apenas de forma efêmera durante a sessão ativa, sendo descartado ao reiniciar a aplicação ou clicar no botão **"Limpar conversa"**.
+* **Proteção de Credenciais e Repositório:** Chaves de API são isoladas via `st.secrets` e `.env` (bloqueados pelo `.gitignore`), e nenhum banco de dados com registros de conversas reais é versionado publicamente no GitHub.
+* **Transparência e Uso Responsável:** Por ser um ambiente público de demonstração, recomenda-se não inserir dados pessoais sensíveis (como CPF, senhas, endereços residenciais ou informações financeiras) durante os testes.
