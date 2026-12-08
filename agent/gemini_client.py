@@ -58,7 +58,7 @@ def consultar_gemini(prompt, historico):
 
     # Envia a solicitação ao modelo Gemini atualizado
     resposta = cliente.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=conteudo_final
     )
 
