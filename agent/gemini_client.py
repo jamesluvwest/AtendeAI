@@ -1,23 +1,30 @@
-
 # Módulo responsável pela comunicação com a API Google Gemini
 
 import os
-
+import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 
 
-# Carrega as variáveis do arquivo .env
+# Carrega as variáveis do arquivo .env (para uso local)
 load_dotenv()
 
-# Recupera a chave de API
-API_KEY = os.getenv("GEMINI_API_KEY")
+# Recupera a chave de API (tenta primeiro os Secrets do Streamlit Cloud, depois o .env)
+API_KEY = None
+try:
+    if "GEMINI_API_KEY" in st.secrets:
+        API_KEY = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    pass
+
+if not API_KEY:
+    API_KEY = os.getenv("GEMINI_API_KEY")
 
 
 # Verifica se a chave foi configurada
 if not API_KEY:
     raise ValueError(
-        "A chave GEMINI_API_KEY não foi encontrada no arquivo .env."
+        "A chave GEMINI_API_KEY não foi encontrada nos Secrets ou no arquivo .env."
     )
 
 
@@ -49,9 +56,9 @@ def consultar_gemini(prompt, historico):
         "Responda à última mensagem do usuário de forma humanizada."
     )
 
-    # Envia a solicitação ao modelo Gemini
+    # Envia a solicitação ao modelo Gemini atualizado
     resposta = cliente.models.generate_content(
-        model="gemini-3.8-flash",
+        model="gemini-2.5-flash",
         contents=conteudo_final
     )
 
